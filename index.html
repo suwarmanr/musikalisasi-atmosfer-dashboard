@@ -6,55 +6,87 @@
 <title>Musikalisasi Atmosfer: Progres</title>
 <style>
   :root {
-    --bg: #f7f6f2; --card: #ffffff; --ink: #1c1f23; --muted: #5d646d;
-    --line: #dcdad3; --bar-bg: #e7e5de; --bar: #2f6f5e; --done: #1f5a8a;
-  }
-  @media (prefers-color-scheme: dark) {
-    :root:not([data-theme="light"]) {
-      --bg: #14171a; --card: #1c2024; --ink: #eceae4; --muted: #9aa1a9;
-      --line: #2e343a; --bar-bg: #2a3036; --bar: #5fb59b; --done: #6fb0e3;
-    }
+    color-scheme: dark;
+    --head: #112e46; --bg: #10212b; --card: #243b4a; --line: #38525f;
+    --ink: #f3f7f9; --soft: #c3d6e0; --accent: #4fb3bf; --label: #8cc9d6; --track: #162a36;
   }
   * { box-sizing: border-box; }
   body { margin: 0; background: var(--bg); color: var(--ink);
-         font: 16px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; }
-  main { max-width: 760px; margin: 0 auto; padding: 24px 16px 48px; }
-  h1 { font-size: 1.4rem; margin: 0 0 4px; }
-  .sub { color: var(--muted); margin: 0 0 20px; font-size: .92rem; }
-  .overall { background: var(--card); border: 1px solid var(--line); border-radius: 12px;
-             padding: 18px; margin-bottom: 18px; }
-  .big { font-size: 2.6rem; font-weight: 700; line-height: 1; }
-  .bar { height: 10px; background: var(--bar-bg); border-radius: 999px; overflow: hidden; margin-top: 10px; }
-  .fill { height: 100%; background: var(--bar); border-radius: 999px; width: 0; transition: width .5s; }
-  .fill.done { background: var(--done); }
-  .row { background: var(--card); border: 1px solid var(--line); border-radius: 10px;
-         padding: 12px 14px; margin-bottom: 10px; }
-  .top { display: flex; justify-content: space-between; gap: 12px; align-items: baseline; }
+         font: 16px/1.5 "Segoe UI", system-ui, -apple-system, sans-serif; }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
+  header { background: var(--head); border-bottom: 5px solid var(--accent); }
+  .head { display: flex; justify-content: space-between; align-items: center; gap: 32px;
+          padding-top: 32px; padding-bottom: 36px; }
+  .label { margin: 0 0 8px; font-size: .82rem; font-weight: 700; letter-spacing: .14em;
+           text-transform: uppercase; color: var(--soft); }
+  h1 { margin: 0; font-size: clamp(2.1rem, 5.5vw, 3.6rem); line-height: 1.08; letter-spacing: -.02em; }
+  .sub { margin: 10px 0 20px; font-size: 1.12rem; color: var(--soft); }
+  .tag { display: inline-block; padding: 6px 13px; border: 1px solid var(--label); border-radius: 6px; }
+  .owner { flex: none; border-left: 1px solid #4b6a80; padding: 28px 0 28px 36px; text-align: right; }
+  .owner .label { color: var(--label); }
+  .owner strong { font-size: 1.7rem; line-height: 1.2; }
+  main.wrap { padding-top: 32px; padding-bottom: 48px; }
+  .card { background: var(--card); border-radius: 10px; padding: 20px 22px; margin-bottom: 20px; }
+  .big { font-size: 3rem; font-weight: 700; line-height: 1.1; }
+  .muted { color: var(--soft); font-size: .92rem; }
+  .bar { height: 10px; background: var(--track); border-radius: 99px; overflow: hidden; }
+  .card > .bar { margin: 12px 0 10px; }
+  .fill { height: 100%; background: var(--accent); border-radius: 99px; }
+  table { width: 100%; border-collapse: collapse; }
+  th { text-align: left; font-size: .82rem; color: var(--label); padding: 0 12px 10px 0; }
+  td { border-top: 1px solid var(--line); padding: 13px 12px 13px 0; }
+  .id { color: var(--label); white-space: nowrap; }
   .name { font-weight: 600; }
-  .id { color: var(--muted); font-variant-numeric: tabular-nums; margin-right: 6px; }
-  .pct { font-variant-numeric: tabular-nums; font-weight: 600; white-space: nowrap; }
-  .meta { color: var(--muted); font-size: .85rem; margin-top: 4px; }
-  #err { color: #b3261e; }
-  footer { color: var(--muted); font-size: .8rem; margin-top: 24px; }
+  .num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .barcell { width: 26%; padding-left: 14px; }
+  .status, th:last-child { white-space: nowrap; padding-left: 14px; padding-right: 0; }
+  footer { color: var(--soft); font-size: .86rem; }
+  @media (max-width: 720px) {
+    .head { flex-direction: column; align-items: flex-start; gap: 22px; }
+    .owner { border-left: 0; border-top: 1px solid #4b6a80; padding: 18px 0 0; text-align: left; width: 100%; }
+    thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+    table, tbody { display: block; }
+    tr { display: grid; grid-template-columns: auto 1fr auto; gap: 4px 10px;
+         border-top: 1px solid var(--line); padding: 14px 0; }
+    tbody tr:first-child { border-top: 0; padding-top: 0; }
+    td { border: 0; padding: 0; }
+    .id { grid-area: 1 / 1; } .name { grid-area: 1 / 2; } .pct { grid-area: 1 / 3; }
+    .barcell { grid-area: 2 / 1 / 3 / 4; width: auto; padding: 0; margin: 4px 0; }
+    .weight { grid-area: 3 / 1 / 4 / 3; text-align: left; } .weight::before { content: "Bobot "; }
+    .status { grid-area: 3 / 3; }
+  }
 </style>
 </head>
 <body>
-<main>
-  <h1>Musikalisasi Atmosfer</h1>
-  <p class="sub">Sonifikasi data atmosfer Cekungan Bandung dengan laras madenda dan salendro. Dashboard progres proyek.</p>
-
-  <section class="overall" aria-live="polite">
-    <div class="big" id="overall">...</div>
-    <div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" id="overall-bar">
-      <div class="fill" id="overall-fill"></div>
+<header>
+  <div class="wrap head">
+    <div>
+      <p class="label">Sonifikasi data atmosfer</p>
+      <h1>Musikalisasi Atmosfer</h1>
+      <p class="sub">Data atmosfer Cekungan Bandung dalam laras madenda dan salendro</p>
+      <span class="tag">Dashboard progres publik</span>
     </div>
-    <div class="meta" id="updated"></div>
+    <div class="owner">
+      <p class="label">Dikembangkan oleh</p>
+      <strong>Rusmawan Suwarman</strong>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="card">
+    <div class="muted">Progres keseluruhan</div>
+    <div class="big" id="overall">...</div>
+    <div class="bar" id="overall-bar" role="progressbar" aria-label="Progres keseluruhan" aria-valuemin="0" aria-valuemax="100"></div>
+    <div class="muted" id="summary"></div>
   </section>
-
-  <div id="list"></div>
-  <p id="err" hidden></p>
-
-  <footer>Persentase dihitung dari checklist work package (berbobot). Bobot total 100.</footer>
+  <section class="card">
+    <table>
+      <thead><tr><th>ID</th><th>Work package</th><th class="num">Bobot</th><th></th><th class="num">Progres</th><th>Status</th></tr></thead>
+      <tbody id="list"></tbody>
+    </table>
+  </section>
+  <footer>Persentase dihitung dari checklist tiap work package, lalu dibobot. Total bobot 100. <span id="updated"></span></footer>
 </main>
 
 <script>
@@ -66,40 +98,35 @@
     return e;
   }
   function fmt(n) { return (Math.round(n * 10) / 10).toString().replace(".", ",") + "%"; }
+  function fill(pct) { var f = el("div", "fill"); f.style.width = pct + "%"; return f; }
+  function byId(id) { return document.getElementById(id); }
 
   fetch("progress.json", { cache: "no-store" })
     .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
     .then(function (d) {
-      document.getElementById("overall").textContent = fmt(d.overall_percent);
-      document.getElementById("overall-fill").style.width = d.overall_percent + "%";
-      document.getElementById("overall-bar").setAttribute("aria-valuenow", d.overall_percent);
-      var t = new Date(d.updated_utc);
-      document.getElementById("updated").textContent =
-        "Diperbarui " + t.toLocaleString("id-ID", { dateStyle: "long", timeStyle: "short" });
-
-      var list = document.getElementById("list");
+      byId("overall").textContent = fmt(d.overall_percent);
+      byId("overall-bar").appendChild(fill(d.overall_percent));
+      byId("overall-bar").setAttribute("aria-valuenow", d.overall_percent);
+      function count(s) { return d.packages.filter(function (p) { return p.status === s; }).length; }
+      byId("summary").textContent = d.packages.length + " work package: " + count("selesai") +
+        " selesai, " + count("berjalan") + " berjalan, " + count("belum mulai") + " belum mulai";
+      byId("updated").textContent = "Diperbarui " +
+        new Date(d.updated_utc).toLocaleString("id-ID", { dateStyle: "long", timeStyle: "short" }) + ".";
       d.packages.forEach(function (p) {
-        var row = el("div", "row");
-        var top = el("div", "top");
-        var left = el("div");
-        left.appendChild(el("span", "id", p.id));
-        left.appendChild(el("span", "name", p.title));
-        top.appendChild(left);
-        top.appendChild(el("span", "pct", fmt(p.percent)));
-        var bar = el("div", "bar");
-        var fill = el("div", "fill" + (p.status === "selesai" ? " done" : ""));
-        fill.style.width = p.percent + "%";
-        bar.appendChild(fill);
-        row.appendChild(top);
-        row.appendChild(bar);
-        row.appendChild(el("div", "meta", "Bobot " + p.weight + " · " + p.status));
-        list.appendChild(row);
+        var tr = el("tr"), cell = el("td", "barcell"), bar = el("div", "bar");
+        bar.appendChild(fill(p.percent)); cell.appendChild(bar);
+        tr.appendChild(el("td", "id", p.id));
+        tr.appendChild(el("td", "name", p.title));
+        tr.appendChild(el("td", "num weight", String(p.weight)));
+        tr.appendChild(cell);
+        tr.appendChild(el("td", "num pct", fmt(p.percent)));
+        tr.appendChild(el("td", "status muted", p.status));
+        byId("list").appendChild(tr);
       });
     })
     .catch(function (e) {
-      var m = document.getElementById("err");
-      m.hidden = false;
-      m.textContent = "Gagal memuat progress.json (" + e.message + "). Jika membuka file langsung dari komputer, jalankan server lokal: python -m http.server";
+      byId("overall").textContent = "Data belum termuat";
+      byId("summary").textContent = "progress.json gagal dibaca (" + e.message + ").";
     });
 })();
 </script>
