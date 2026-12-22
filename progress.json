@@ -1,0 +1,99 @@
+{
+  "project": "Musikalisasi Atmosfer",
+  "updated_utc": "2026-12-22T12:43:01Z",
+  "overall_percent": 4.2,
+  "weight_total": 100.0,
+  "packages": [
+    {
+      "id": "WP00",
+      "title": "Master Planning & Coordination",
+      "weight": 4.0,
+      "percent": 50.0,
+      "status": "berjalan"
+    },
+    {
+      "id": "WP01",
+      "title": "Infrastructure Setup",
+      "weight": 8.0,
+      "percent": 27.3,
+      "status": "berjalan"
+    },
+    {
+      "id": "WP02",
+      "title": "Data Acquisition",
+      "weight": 11.0,
+      "percent": 0.0,
+      "status": "belum mulai"
+    },
+    {
+      "id": "WP03",
+      "title": "Preprocessing & Time Alignment",
+      "weight": 11.0,
+      "percent": 0.0,
+      "status": "belum mulai"
+    },
+    {
+      "id": "WP04",
+      "title": "Tuning & Mapping (Madenda + Salendro)",
+      "weight": 10.0,
+      "percent": 0.0,
+      "status": "belum mulai"
+    },
+    {
+      "id": "WP05",
+      "title": "Composition Modes & MIDI",
+      "weight": 13.0,
+      "percent": 0.0,
+      "status": "belum mulai"
+    },
+    {
+      "id": "WP06",
+      "title": "Audio Rendering",
+      "weight": 8.0,
+      "percent": 0.0,
+      "status": "belum mulai"
+    },
+    {
+      "id": "WP07",
+      "title": "Features & Output Schema",
+      "weight": 9.0,
+      "percent": 0.0,
+      "status": "belum mulai"
+    },
+    {
+      "id": "WP08",
+      "title": "Verification & Analysis-Readiness",
+      "weight": 7.0,
+      "percent": 0.0,
+      "status": "belum mulai"
+    },
+    {
+      "id": "WP09",
+      "title": "Flood Case Study",
+      "weight": 6.0,
+      "percent": 0.0,
+      "status": "belum mulai"
+    },
+    {
+      "id": "WP10",
+      "title": "Cultural Review (Sunda)",
+      "weight": 3.0,
+      "percent": 0.0,
+      "status": "belum mulai"
+    },
+    {
+      "id": "WP11",
+      "title": "Documentation & Data Release",
+      "weight": 4.0,
+      "percent": 0.0,
+      "status": "belum mulai"
+    },
+    {
+      "id": "WP12",
+      "title": "Manuscript & Publication",
+      "weight": 6.0,
+      "percent": 0.0,
+      "status": "belum mulai"
+    }
+  ]
+}

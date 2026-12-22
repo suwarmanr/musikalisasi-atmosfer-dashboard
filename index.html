@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Musikalisasi Atmosfer: Progres</title>
+<style>
+  :root {
+    --bg: #f7f6f2; --card: #ffffff; --ink: #1c1f23; --muted: #5d646d;
+    --line: #dcdad3; --bar-bg: #e7e5de; --bar: #2f6f5e; --done: #1f5a8a;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #14171a; --card: #1c2024; --ink: #eceae4; --muted: #9aa1a9;
+      --line: #2e343a; --bar-bg: #2a3036; --bar: #5fb59b; --done: #6fb0e3;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink);
+         font: 16px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; }
+  main { max-width: 760px; margin: 0 auto; padding: 24px 16px 48px; }
+  h1 { font-size: 1.4rem; margin: 0 0 4px; }
+  .sub { color: var(--muted); margin: 0 0 20px; font-size: .92rem; }
+  .overall { background: var(--card); border: 1px solid var(--line); border-radius: 12px;
+             padding: 18px; margin-bottom: 18px; }
+  .big { font-size: 2.6rem; font-weight: 700; line-height: 1; }
+  .bar { height: 10px; background: var(--bar-bg); border-radius: 999px; overflow: hidden; margin-top: 10px; }
+  .fill { height: 100%; background: var(--bar); border-radius: 999px; width: 0; transition: width .5s; }
+  .fill.done { background: var(--done); }
+  .row { background: var(--card); border: 1px solid var(--line); border-radius: 10px;
+         padding: 12px 14px; margin-bottom: 10px; }
+  .top { display: flex; justify-content: space-between; gap: 12px; align-items: baseline; }
+  .name { font-weight: 600; }
+  .id { color: var(--muted); font-variant-numeric: tabular-nums; margin-right: 6px; }
+  .pct { font-variant-numeric: tabular-nums; font-weight: 600; white-space: nowrap; }
+  .meta { color: var(--muted); font-size: .85rem; margin-top: 4px; }
+  #err { color: #b3261e; }
+  footer { color: var(--muted); font-size: .8rem; margin-top: 24px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Musikalisasi Atmosfer</h1>
+  <p class="sub">Sonifikasi data atmosfer Cekungan Bandung dengan laras madenda dan salendro. Dashboard progres proyek.</p>
+
+  <section class="overall" aria-live="polite">
+    <div class="big" id="overall">...</div>
+    <div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" id="overall-bar">
+      <div class="fill" id="overall-fill"></div>
+    </div>
+    <div class="meta" id="updated"></div>
+  </section>
+
+  <div id="list"></div>
+  <p id="err" hidden></p>
+
+  <footer>Persentase dihitung dari checklist work package (berbobot). Bobot total 100.</footer>
+</main>
+
+<script>
+(function () {
+  function el(tag, cls, text) {
+    var e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (text !== undefined) e.textContent = text;
+    return e;
+  }
+  function fmt(n) { return (Math.round(n * 10) / 10).toString().replace(".", ",") + "%"; }
+
+  fetch("progress.json", { cache: "no-store" })
+    .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
+    .then(function (d) {
+      document.getElementById("overall").textContent = fmt(d.overall_percent);
+      document.getElementById("overall-fill").style.width = d.overall_percent + "%";
+      document.getElementById("overall-bar").setAttribute("aria-valuenow", d.overall_percent);
+      var t = new Date(d.updated_utc);
+      document.getElementById("updated").textContent =
+        "Diperbarui " + t.toLocaleString("id-ID", { dateStyle: "long", timeStyle: "short" });
+
+      var list = document.getElementById("list");
+      d.packages.forEach(function (p) {
+        var row = el("div", "row");
+        var top = el("div", "top");
+        var left = el("div");
+        left.appendChild(el("span", "id", p.id));
+        left.appendChild(el("span", "name", p.title));
+        top.appendChild(left);
+        top.appendChild(el("span", "pct", fmt(p.percent)));
+        var bar = el("div", "bar");
+        var fill = el("div", "fill" + (p.status === "selesai" ? " done" : ""));
+        fill.style.width = p.percent + "%";
+        bar.appendChild(fill);
+        row.appendChild(top);
+        row.appendChild(bar);
+        row.appendChild(el("div", "meta", "Bobot " + p.weight + " · " + p.status));
+        list.appendChild(row);
+      });
+    })
+    .catch(function (e) {
+      var m = document.getElementById("err");
+      m.hidden = false;
+      m.textContent = "Gagal memuat progress.json (" + e.message + "). Jika membuka file langsung dari komputer, jalankan server lokal: python -m http.server";
+    });
+})();
+</script>
+</body>
+</html>
