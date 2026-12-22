@@ -1,21 +1,21 @@
 {
   "project": "Musikalisasi Atmosfer",
-  "updated_utc": "2026-12-22T12:43:01Z",
-  "overall_percent": 4.2,
+  "updated_utc": "2026-12-22T13:25:24Z",
+  "overall_percent": 7.0,
   "weight_total": 100.0,
   "packages": [
     {
       "id": "WP00",
       "title": "Master Planning & Coordination",
       "weight": 4.0,
-      "percent": 50.0,
+      "percent": 83.3,
       "status": "berjalan"
     },
     {
       "id": "WP01",
       "title": "Infrastructure Setup",
       "weight": 8.0,
-      "percent": 27.3,
+      "percent": 45.5,
       "status": "berjalan"
     },
     {
