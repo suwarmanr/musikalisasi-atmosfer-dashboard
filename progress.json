@@ -1,7 +1,7 @@
 {
   "project": "Musikalisasi Atmosfer",
-  "updated_utc": "2026-12-22T13:29:42Z",
-  "overall_percent": 7.7,
+  "updated_utc": "2026-12-23T00:55:12Z",
+  "overall_percent": 11.7,
   "weight_total": 100.0,
   "packages": [
     {
@@ -22,8 +22,8 @@
       "id": "WP02",
       "title": "Data Acquisition",
       "weight": 11.0,
-      "percent": 0.0,
-      "status": "belum mulai"
+      "percent": 25.0,
+      "status": "berjalan"
     },
     {
       "id": "WP03",
@@ -36,8 +36,8 @@
       "id": "WP04",
       "title": "Tuning & Mapping (Madenda + Salendro)",
       "weight": 10.0,
-      "percent": 0.0,
-      "status": "belum mulai"
+      "percent": 12.5,
+      "status": "berjalan"
     },
     {
       "id": "WP05",
