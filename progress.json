@@ -1,7 +1,7 @@
 {
   "project": "Musikalisasi Atmosfer",
-  "updated_utc": "2026-12-24T12:06:08Z",
-  "overall_percent": 13.9,
+  "updated_utc": "2026-12-24T15:48:09Z",
+  "overall_percent": 15.3,
   "weight_total": 100.0,
   "packages": [
     {
@@ -22,7 +22,7 @@
       "id": "WP02",
       "title": "Data Acquisition",
       "weight": 11.0,
-      "percent": 25.0,
+      "percent": 37.5,
       "status": "berjalan"
     },
     {
