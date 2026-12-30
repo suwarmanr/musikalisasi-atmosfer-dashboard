@@ -1,7 +1,7 @@
 {
   "project": "Musikalisasi Atmosfer",
-  "updated_utc": "2026-12-30T04:45:05Z",
-  "overall_percent": 26.8,
+  "updated_utc": "2026-12-30T06:06:21Z",
+  "overall_percent": 28.4,
   "weight_total": 100.0,
   "packages": [
     {
@@ -29,7 +29,7 @@
       "id": "WP03",
       "title": "Preprocessing & Time Alignment",
       "weight": 11.0,
-      "percent": 42.9,
+      "percent": 57.1,
       "status": "berjalan"
     },
     {
